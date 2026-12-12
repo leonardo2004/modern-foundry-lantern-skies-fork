@@ -460,13 +460,30 @@ public abstract class CastingBlockEntity extends TableBlockEntity implements Wor
     onContentsChanged();
   }
 
+  /** Fluid temperature a casting runs at its recipe's own time (Lantern Skies). */
+  private static final float REFERENCE_TEMPERATURE = 1000f;
+
+  /**
+   * Lantern Skies: hotter metal sets faster. Recipe times grow with temperature^0.585, so scaling them by
+   * (1000 / temperature)^1.585 leaves the time inversely proportional to temperature, between a quarter and three times
+   * the recipe's own time.
+   */
+  public static int scaleCoolingTime(int recipeTime, FluidStack fluid) {
+    if (recipeTime <= 0 || fluid.isEmpty()) {
+      return recipeTime;
+    }
+    int temperature = Math.max(1, fluid.getFluid().getFluidType().getTemperature(fluid));
+    float factor = (float) Math.pow(REFERENCE_TEMPERATURE / temperature, 1.585);
+    return Math.max(1, Math.round(recipeTime * Math.min(3f, Math.max(0.25f, factor))));
+  }
+
   /** Called when tank contents change */
   public void onContentsChanged() {
     // start timer
     FluidStack fluidStack = tank.getFluid();
     if (fluidStack.getAmount() >= tank.getCapacity() && currentRecipe != null) {
       castingInventory.setFluid(fluidStack);
-      coolingTime = Math.max(0, currentRecipe.value().getCoolingTime(castingInventory));
+      coolingTime = Math.max(0, scaleCoolingTime(currentRecipe.value().getCoolingTime(castingInventory), fluidStack));
     } else {
       coolingTime = -1;
     }
@@ -573,7 +590,7 @@ public abstract class CastingBlockEntity extends TableBlockEntity implements Wor
         castingInventory.setFluid(fluid);
         tank.setCapacity(recipe.value().getFluidAmount(castingInventory));
         if (fluid.getAmount() >= tank.getCapacity()) {
-          coolingTime = recipe.value().getCoolingTime(castingInventory);
+          coolingTime = scaleCoolingTime(recipe.value().getCoolingTime(castingInventory), fluid);
         }
       });
     }

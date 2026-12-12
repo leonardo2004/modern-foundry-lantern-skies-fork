@@ -1,0 +1,18 @@
+This jar is a modified build (fork) used by the Create: Lantern Skies modpack.
+
+Based on:
+- Tinkers' Construct by SlimeKnights and contributors (MIT, see META-INF/LICENSE)
+  https://github.com/SlimeKnights/TinkersConstruct
+- Modern Foundry by MajorBonghits / Modern Mods
+  https://github.com/Modern-Mods/ModernFoundry
+- Tinkers Construct (Unofficial port) to Minecraft 1.21.1 NeoForge, by kipawepro
+  https://github.com/kipawepro/TinkersConstruct-port-1.21.1
+- Embedded libraries: Hilt (MIT, derived from SlimeKnights' Mantle) and Sable Companion (MIT)
+
+Changes in this fork:
+- tables that hold items drop their contents when broken
+- Polymorph recipe selection works in the Crafting Station
+- empty-hand block interaction works while wearing a Tinkers chestplate
+
+This is not developed, approved or supported by SlimeKnights or the authors above.
+Report issues with this build to the Create: Lantern Skies modpack.

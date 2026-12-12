@@ -3,8 +3,6 @@ package modernmods.modernfoundry.smeltery.block.controller;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Containers;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -49,22 +47,6 @@ public class HeaterBlock extends ControllerBlock {
       return state.setValue(IN_STRUCTURE, facingState.is(TinkerTags.Blocks.HEATER_CONTROLLERS));
     }
     return state;
-  }
-
-  @Override
-  @SuppressWarnings("deprecation")
-  public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-    if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof HeaterBlockEntity heater) {
-      heater.getCapability(modernmods.modernfoundry.compat.neoforged.neoforge.capabilities.ForgeCapabilities.ITEM_HANDLER, null).ifPresent(handler -> {
-        for (int i = 0; i < handler.getSlots(); i++) {
-          ItemStack stack = handler.getStackInSlot(i);
-          if (!stack.isEmpty()) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack.copy());
-          }
-        }
-      });
-    }
-    super.onRemove(state, level, pos, newState, isMoving);
   }
 
   @Override

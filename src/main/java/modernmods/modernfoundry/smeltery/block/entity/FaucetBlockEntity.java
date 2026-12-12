@@ -36,6 +36,15 @@ public class FaucetBlockEntity extends HiltBlockEntity {
   /** Transfer rate of the faucet */
   public static final int MB_PER_TICK = FluidValues.NUGGET;
 
+  /**
+   * Lantern Skies: hotter fluids pour faster. MB_PER_TICK at 1000 degrees, proportional to the fluid's temperature,
+   * between half and three times as much.
+   */
+  public static int pourRate(FluidStack fluid) {
+    int temperature = fluid.getFluid().getFluidType().getTemperature(fluid);
+    return Math.max(MB_PER_TICK / 2, Math.min(MB_PER_TICK * 3, Math.round(MB_PER_TICK * temperature / 1000f)));
+  }
+
   public static final BlockEntityTicker<FaucetBlockEntity> SERVER_TICKER = (level, pos, world, self) -> self.tick();
 
   private static final String TAG_DRAINED = "drained";
@@ -284,7 +293,7 @@ public class FaucetBlockEntity extends HiltBlockEntity {
     LazyOptional<IFluidHandler> outputOptional = getOutputHandler();
     if (outputOptional.isPresent()) {
       FluidStack fillStack = drained.copy();
-      fillStack.setAmount(Math.min(drained.getAmount(), MB_PER_TICK));
+      fillStack.setAmount(Math.min(drained.getAmount(), pourRate(drained)));
 
       // can we fill?
       IFluidHandler output = outputOptional.orElse(EmptyFluidHandler.INSTANCE);

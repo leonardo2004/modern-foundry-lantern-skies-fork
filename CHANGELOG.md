@@ -1,3 +1,14 @@
+# 1.6.3 (Create: Lantern Skies build)
+* Casting follows the metal's heat: the time a casting table or basin takes to set is inversely proportional to the fluid's temperature (the recipe's own time at 1000 degrees, from a quarter to three times as long), and faucets pour hotter fluids faster (proportional to temperature, half to three times the old rate).
+* Lantern Skies branding: the mod list shows "Modern Foundry (Lantern Skies)" with the pack's lantern on its logo, and each book cover carries a small lantern.
+
+# 1.6.2.1 (Create: Lantern Skies build)
+Unofficial build of this port for the Create: Lantern Skies modpack. Changes on top of 1.6.2:
+* Fixed items disappearing when breaking tables and smeltery blocks that hold items. Hilt looked up the inventory after the block had already been replaced.
+* Fixed the Seared Heater dropping its fuel twice once the lookup above works, by removing its own copy-and-drop handler.
+* Fixed empty-hand right clicks doing nothing on some blocks, such as Create's Depot and Mechanical Bearing, while wearing a Tinkers chestplate or slime wings.
+* Added optional Polymorph support to the Crafting Station.
+
 # 1.6.2
 * Fixed tools and armor with a tank not exposing their fluid: they can now exchange fluid with tanks and other fluid storage by right-clicking, and with each other in the inventory.
 * Slurping a fluid that is not food now puts the tool on a 2 second cooldown.

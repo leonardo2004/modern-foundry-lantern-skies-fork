@@ -1,5 +1,7 @@
 # Tinkers Construct (Unofficial port)
 
+> **Lantern Skies fork.** This branch is the build used by the [Create: Lantern Skies](https://www.curseforge.com/minecraft/mc-mods/modern-foundry-lantern-skies-fork) modpack: casting speed and faucet flow follow each metal's temperature, Polymorph compatibility, and the pack's branding on the logo and book covers. Original port by kipawepro, original mod by SlimeKnights (MIT).
+
 **This is an unofficial port of Tinkers' Construct. It is not developed, approved, or supported by SlimeKnights.**
 
 Tinkers Construct (Unofficial port) brings the Tinkers' Construct experience to **Minecraft 1.21.1 on NeoForge**.

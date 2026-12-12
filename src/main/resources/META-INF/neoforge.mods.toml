@@ -7,7 +7,7 @@ license="MIT"
 [[mods]]
     modId="modernfoundry"
     version="${version}"
-    displayName="Modern Foundry"
+    displayName="Modern Foundry (Lantern Skies)"
     authors="Modern Mods"
     description='''
 Build tools, refine materials, and master the Modern Foundry.
@@ -40,6 +40,13 @@ Build tools, refine materials, and master the Modern Foundry.
     type="optional"
     versionRange="${jei_range}"
     ordering="NONE"
+    side="BOTH"
+
+[[dependencies.modernfoundry]]
+    modId="polymorph"
+    type="optional"
+    versionRange="${polymorph_range}"
+    ordering="AFTER"
     side="BOTH"
 
 [[dependencies.modernfoundry]]
