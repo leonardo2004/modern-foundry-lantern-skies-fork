@@ -16,6 +16,16 @@ Tinkers Construct (Unofficial port) brings the Tinkers' Construct experience to 
 
 ![Tinkers' X Create](https://cdn.modrinth.com/data/3xgZFdrY/images/b71e9b23012af037d092f87059324ef34bc11a2d.png)
 
+Changes of this fork: see [CHANGELOG.md](CHANGELOG.md) (entries marked "Create: Lantern Skies build").
+
+### Building this fork
+
+```
+JAVA_HOME=/path/to/jdk21 ./gradlew build -x test
+```
+
+The jar is `build/libs/TinkersConstruct-Unofficial-Port-1.21.1-<mod_version>-NeoForge.jar` (`mod_version` in `gradle.properties`). The first build downloads Gradle and the NeoForge toolchain.
+
 ## Requirements
 
 - Minecraft 1.21.1
