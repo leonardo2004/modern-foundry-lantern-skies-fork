@@ -94,7 +94,11 @@ public class ToolHarvestLogic {
     ServerLevel world = context.getWorld();
     BlockPos pos = context.getPos();
     if (removed == null) {
-      removed = state.onDestroyedByPlayer(world, pos, context.getPlayer(), context.canHarvest(), world.getFluidState(pos));
+      // NeoForge 1.21 no longer calls playerWillDestroy from onDestroyedByPlayer; ServerPlayerGameMode#destroyBlock calls it itself.
+      // Blocks such as Waystones (drops) and Sophisticated Storage (packed contents) depend on it, so call it here like vanilla does.
+      ServerPlayer player = Objects.requireNonNull(context.getPlayer());
+      BlockState willDestroy = state.getBlock().playerWillDestroy(world, pos, state, player);
+      removed = willDestroy.onDestroyedByPlayer(world, pos, player, context.canHarvest(), world.getFluidState(pos));
     }
     // if removed by anything, finally destroy it
     if (removed) {

@@ -1,3 +1,6 @@
+# 1.6.4 (Create: Lantern Skies build)
+* Fixed blocks that drop or save their contents in `playerWillDestroy` losing them when broken with a Tinkers tool. NeoForge 1.21 no longer calls that method from `onDestroyedByPlayer`, so the port's own harvest logic now calls it, like vanilla does. Examples: Waystones dropped nothing when the bottom half was mined; Sophisticated Storage chests could lose what they held.
+
 # 1.6.3 (Create: Lantern Skies build)
 * Casting follows the metal's heat: the time a casting table or basin takes to set is inversely proportional to the fluid's temperature (the recipe's own time at 1000 degrees, from a quarter to three times as long), and faucets pour hotter fluids faster (proportional to temperature, half to three times the old rate).
 * Lantern Skies branding: the mod list shows "Modern Foundry (Lantern Skies)" with the pack's lantern on its logo, and each book cover carries a small lantern.
