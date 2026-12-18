@@ -1,5 +1,9 @@
 package modernmods.modernfoundry.library.tools.helper;
 
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
@@ -55,11 +59,27 @@ public class ToolDamageUtil {
     if (!stack.isDamageableItem()) {
       return 0;
     }
+    // the answer only depends on the custom data (stats and broken), which is immutable: cache it per data instance,
+    // as item rendering asks for it on every frame for every tool on screen
+    CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+    if (data != null) {
+      Integer cached = FAKE_MAX_DAMAGE.getIfPresent(data);
+      if (cached != null) {
+        return cached;
+      }
+    }
     ToolStack tool = ToolStack.from(stack);
     int durability = tool.getStats().getInt(ToolStats.DURABILITY);
     // vanilla deletes tools if max damage == getDamage, so tell vanilla our max is one higher when broken
-    return tool.isBroken() ? durability + 1 : durability;
+    int maxDamage = tool.isBroken() ? durability + 1 : durability;
+    if (data != null && stack.get(DataComponents.CUSTOM_DATA) == data) {
+      FAKE_MAX_DAMAGE.put(data, maxDamage);
+    }
+    return maxDamage;
   }
+
+  /** Max damage by custom data instance. Weak keys compare by identity, and let go of data no stack holds anymore. */
+  private static final Cache<CustomData, Integer> FAKE_MAX_DAMAGE = CacheBuilder.newBuilder().weakKeys().maximumSize(4096).build();
 
 
   /* Damaging and repairing */

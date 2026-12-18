@@ -1,3 +1,7 @@
+# 1.6.5 (Create: Lantern Skies build)
+* Faster tool and armor reads. Every read of a Tinkers tool (damage, stats, modifiers, broken) deep-copied the item's custom data and compared it with what the tool had already loaded, even when nothing had changed. Item components are immutable in 1.21, so the copy is now skipped while the item still holds the same data. In a client profile this halved the time Modern Foundry took on each frame with armor on and tools in the hotbar, and it does the same for every player's inventory on the server.
+* The durability shown for a tool is remembered until its data changes. Drawing a tool picks its model from its durability, so this was worked out again for every tool on screen, every frame.
+
 # 1.6.4 (Create: Lantern Skies build)
 * Fixed blocks that drop or save their contents in `playerWillDestroy` losing them when broken with a Tinkers tool. NeoForge 1.21 no longer calls that method from `onDestroyedByPlayer`, so the port's own harvest logic now calls it, like vanilla does. Examples: Waystones dropped nothing when the bottom half was mined; Sophisticated Storage chests could lose what they held.
 

@@ -3,6 +3,8 @@ package modernmods.modernfoundry.library.tools.nbt;
 import com.google.common.collect.ImmutableSet;
 import lombok.AccessLevel;
 import lombok.Getter;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -90,6 +92,15 @@ public class ToolStack implements IToolStackView {
   private CompoundTag nbt;
   /** Public view of the internal NBT, to give to modifier hooks */
   private RestrictedCompoundTag restrictedNBT;
+  /**
+   * Custom data component of {@link #stack} that {@link #nbt} was last read from or written to. Components are
+   * immutable, so while the stack still holds this same instance there is nothing to refresh, and the deep copy
+   * plus compare in {@link #refreshStackTag()} can be skipped. Null means unknown.
+   */
+  @Nullable
+  private CustomData syncedData;
+  /** Set once {@link #nbt} is handed out as a mutable view: then every refresh compares, as before. */
+  private boolean nbtExposed;
 
   // durability
   /** Current damage of the tool, -1 means unloaded */
@@ -151,12 +162,18 @@ public class ToolStack implements IToolStackView {
   private void syncStack() {
     if (stack != null) {
       TagUtil.setTag(stack, nbt);
+      syncedData = stack.get(DataComponents.CUSTOM_DATA);
     }
   }
 
   /** Pulls in custom data changes made through another stack view. */
   private void refreshStackTag() {
     if (stack != null) {
+      CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+      if (data != null && data == syncedData && !nbtExposed) {
+        return;
+      }
+      syncedData = data;
       CompoundTag tag = TagUtil.getTag(stack);
       if (tag == null) {
         tag = new CompoundTag();
@@ -222,7 +239,11 @@ public class ToolStack implements IToolStackView {
     } else if (copyNbt) {
       nbt = nbt.copy();
     }
-    return new ToolStack(item, definition, nbt, copyNbt ? null : stack);
+    ToolStack tool = new ToolStack(item, definition, nbt, copyNbt ? null : stack);
+    if (!copyNbt) {
+      tool.syncedData = stack.get(DataComponents.CUSTOM_DATA);
+    }
+    return tool;
   }
 
   /**
@@ -303,6 +324,9 @@ public class ToolStack implements IToolStackView {
     }
     this.nbt = tag;
     clearCache();
+    if (stack == this.stack) {
+      syncedData = stack.get(DataComponents.CUSTOM_DATA);
+    }
   }
 
   /** Creates an item stack from this tool stack */
@@ -365,6 +389,7 @@ public class ToolStack implements IToolStackView {
    */
   public RestrictedCompoundTag getRestrictedNBT() {
     refreshStackTag();
+    nbtExposed = true;
     if (restrictedNBT == null) {
       restrictedNBT = new RestrictedCompoundTag(nbt, RESTRICTED_TAGS);
     }
