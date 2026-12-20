@@ -1,5 +1,7 @@
 # Tinkers Construct (Unofficial port)
 
+[![Discord](https://img.shields.io/badge/Discord-LeoTL-5865F2?logo=discord&logoColor=white)](https://discord.gg/GMufGMhBe9)
+
 > **Lantern Skies fork.** This branch is the build used by the [Create: Lantern Skies](https://www.curseforge.com/minecraft/mc-mods/modern-foundry-lantern-skies-fork) modpack: casting speed and faucet flow follow each metal's temperature, Polymorph compatibility, and the pack's branding on the logo and book covers. Original port by kipawepro, original mod by SlimeKnights (MIT).
 
 **This is an unofficial port of Tinkers' Construct. It is not developed, approved, or supported by SlimeKnights.**
@@ -33,6 +35,10 @@ The jar is `build/libs/TinkersConstruct-Unofficial-Port-1.21.1-<mod_version>-Neo
 - Java 21
 
 Please report issues to this port only, not to the official Tinkers' Construct team.
+
+## Community and support
+
+Questions and bug reports about this fork: join the [LeoTL Discord](https://discord.gg/GMufGMhBe9). Please do not send them to SlimeKnights.
 
 ## Credits
 
